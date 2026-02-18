@@ -1,0 +1,38 @@
+services:
+  nginx-proxy:
+    build: .
+    image: nginx-proxy:latest
+    container_name: nginx-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Nginx configuration
+      - ./conf.d:/etc/nginx/conf.d:ro
+      
+      # SSL certificates from appmeutreino
+      - /root/appmeutreino/data/letsencrypt:/etc/letsencrypt:ro
+      
+      # Certbot webroot for ACME challenges
+      - ./certbot:/var/www/certbot
+      
+      # Nginx cache
+      - nginx-cache:/var/cache/nginx
+    
+    # Connect to the same network as other services
+    networks:
+      - proxy-network
+    
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+networks:
+  proxy-network:
+    external: true
+
+volumes:
+  nginx-cache:

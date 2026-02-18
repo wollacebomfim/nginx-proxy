@@ -1,0 +1,17 @@
+# Ignore volumes
+certbot/
+nginx-cache/
+
+# Ignore logs
+*.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore environment files
+.env
+.env.local
+
+# Ignore Docker
+.dockerignore
